@@ -1,33 +1,14 @@
 [build]
-  publish = "."
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "DENY"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-[[headers]]
-  for = "/assets/styles.css"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/assets/site.js"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/assets/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400, must-revalidate"
-
-
-# BUILD v2 preview: pull-request deploy previews render the portal
-# without changing the production careforvets.com build on main.
-[context.deploy-preview]
-  base = "portal"
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# scripts/build.mjs emits context-specific _headers and metadata.
+# Production is indexable; deploy previews and branch deploys are noindex.
+# This is the public site configuration. The separate portal is not modified.
+
+# Only the BUILD v2 branch previews the portal. Other PRs preview the public site.
+[context."BUILD-v2-careforVETS"]
+  base = "portal"
