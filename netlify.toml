@@ -8,3 +8,7 @@
 # scripts/build.mjs emits context-specific _headers and metadata.
 # Production is indexable; deploy previews and branch deploys are noindex.
 # This is the public site configuration. The separate portal is not modified.
+
+# Only the BUILD v2 branch previews the portal. Other PRs preview the public site.
+[context."BUILD-v2-careforVETS"]
+  base = "portal"
